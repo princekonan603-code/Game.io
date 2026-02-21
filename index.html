@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Site Gaming avec Modèle 3D</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #0a0a0a; color: white; }
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+    model-viewer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      --background-color: transparent; /* Pour fond transparent si besoin */
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none; /* Pour interagir avec le 3D en dessous */
+      text-align: center;
+      text-shadow: 0 0 15px #000, 0 0 30px #ff00aa;
+    }
+    h1 { font-size: 4rem; margin: 0; }
+    p { font-size: 1.8rem; }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <!-- Import de la librairie model-viewer (Google, version récente 2026) -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/v4.1.0/model-viewer.min.js"></script>
+
+    <!-- Le modèle 3D importé par URL directe (vérifiée, fonctionne !) -->
+    <model-viewer 
+      src="https://modelviewer.dev/shared-assets/models/DamagedHelmet.glb"
+      alt="Casque gaming futuriste interactif"
+      auto-rotate
+      rotation-per-second="40deg"          <!-- Tourne doucement pour le style -->
+      camera-controls                      <!-- Souris / tactile pour tourner, zoomer -->
+      camera-orbit="0deg 75deg 2.5m"       <!-- Angle de départ cool -->
+      field-of-view="30deg"
+      min-camera-orbit="auto auto 1m"
+      max-camera-orbit="auto auto 5m"
+      shadow-intensity="1"
+      exposure="1.2"
+      ar                                   <!-- AR sur mobile si tu veux -->
+      ar-modes="webxr scene-viewer quick-look"
+      touch-action="pan-y"
+      interaction-prompt="auto"
+      style="--progress-bar-color: #ff00aa; --poster-color: transparent;"
+    >
+      <!-- Image de chargement fallback (optionnel, remplace par ton image) -->
+      <img slot="poster" src="https://via.placeholder.com/800x600/111/fff?text=Chargement+3D+Gaming" alt="Aperçu casque">
+    </model-viewer>
+
+    <!-- Texte par-dessus -->
+    <div class="overlay">
+      <h1>Prince Gaming Zone 🎮</h1>
+      <p>Explore ce casque 3D – tourne, zoome, et level up !</p>
+    </div>
+  </section>
+
+  <!-- Le reste de ton site ici -->
+</body>
+</html>
